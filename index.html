@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أرشيف البطائق الوطنية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شاشة تسجيل الدخول -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <h2>تسجيل الدخول</h2>
+            <input type="password" id="passwordInput" placeholder="أدخل كلمة المرور">
+            <button id="loginBtn">دخول</button>
+            <p id="loginError" class="error"></p>
+        </div>
+    </div>
+
+    <header>
+        <h1>أرشيف البطائق الوطنية</h1>
+    </header>
+
+    <main>
+        <!-- زر تغيير كلمة المرور -->
+        <button id="changePasswordBtn" style="margin-bottom:1rem;">تغيير كلمة المرور</button>
+
+        <!-- إضافة بطاقة جديدة -->
+        <section id="add-card-section">
+            <h2>إضافة بطاقة جديدة</h2>
+            <form id="card-form">
+                <label>الإسم الكامل:</label>
+                <input type="text" id="fullName" required>
+
+                <label>رقم البطاقة الوطنية (CIN):</label>
+                <input type="text" id="cin" required>
+
+                <label>صورة البطاقة (الوجه):</label>
+                <input type="file" id="frontImg" accept="image/*" required>
+
+                <label>صورة البطاقة (الخلف):</label>
+                <input type="file" id="backImg" accept="image/*" required>
+
+                <button type="submit">حفظ البطاقة</button>
+            </form>
+        </section>
+
+        <!-- البحث -->
+        <section id="search-section">
+            <h2>البحث عن بطاقة</h2>
+            <input type="text" id="searchInput" placeholder="ابحث بالإسم أو رقم البطاقة">
+        </section>
+
+        <!-- عرض البطاقات -->
+        <section id="cards-section">
+            <h2>البطاقات المخزنة</h2>
+            <div id="cardsContainer"></div>
+        </section>
+    </main>
+
+    <!-- نافذة عرض البطاقة -->
+    <div id="cardModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-images">
+                <img id="modalFront" src="" alt="الوجه">
+                <img id="modalBack" src="" alt="الخلف">
+            </div>
+            <h3 id="modalName"></h3>
+            <p id="modalCIN"></p>
+        </div>
+    </div>
+
+    <!-- إشعارات -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
